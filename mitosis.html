@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitosis Explained | Science Project</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .cell-stage {
+            transition: all 0.5s ease;
+        }
+        .stage-highlight {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        #animation-container {
+            height: 300px;
+            position: relative;
+        }
+        .cell {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            transition: all 1s ease;
+        }
+        .chromosome {
+            position: absolute;
+            width: 8px;
+            height: 30px;
+            background-color: #4F46E5;
+            border-radius: 4px;
+            transition: all 1s ease;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="bg-indigo-600 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <i class="fas fa-microscope text-3xl mr-3"></i>
+                    <h1 class="text-3xl font-bold">Mitosis Explained</h1>
+                </div>
+                <nav class="flex space-x-1 md:space-x-4">
+                    <a href="#overview" class="px-3 py-2 rounded hover:bg-indigo-500 transition">Overview</a>
+                    <a href="#stages" class="px-3 py-2 rounded hover:bg-indigo-500 transition">Stages</a>
+                    <a href="#animation" class="px-3 py-2 rounded hover:bg-indigo-500 transition">Animation</a>
+                    <a href="#quiz" class="px-3 py-2 rounded hover:bg-indigo-500 transition">Quiz</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">The Amazing Process of Cell Division</h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto">Discover how cells multiply and organisms grow through the fascinating process of mitosis.</p>
+            <button onclick="scrollToSection('stages')" class="bg-white text-indigo-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition transform hover:scale-105">
+                Explore Stages <i class="fas fa-arrow-down ml-2"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">What is Mitosis?</h2>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Microscopic view of cells" 
+                         class="rounded-lg shadow-xl w-full h-auto">
+                </div>
+                <div class="md:w-1/2">
+                    <p class="text-lg text-gray-700 mb-4">
+                        Mitosis is a process of cell division that results in two genetically identical daughter cells developing from a single parent cell.
+                    </p>
+                    <p class="text-lg text-gray-700 mb-4">
+                        It's essential for growth, repair, and asexual reproduction in organisms. Without mitosis, complex life as we know it wouldn't exist!
+                    </p>
+                    <div class="bg-indigo-50 p-6 rounded-lg border-l-4 border-indigo-500">
+                        <h3 class="font-bold text-indigo-700 mb-2">Key Facts:</h3>
+                        <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                            <li>Occurs in somatic (body) cells</li>
+                            <li>Produces diploid cells (same number of chromosomes as parent)</li>
+                            <li>Consists of four main phases (five if you count interphase)</li>
+                            <li>Ensures genetic consistency</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stages Section -->
+    <section id="stages" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Stages of Mitosis</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-12">
+                <div class="cell-stage bg-white p-6 rounded-lg shadow-md text-center cursor-pointer hover:bg-indigo-50 transition" 
+                     onclick="showStage('interphase')" 
+                     id="interphase-btn">
+                    <div class="bg-indigo-100 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-circle text-indigo-500 text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-indigo-700">Interphase</h3>
+                    <p class="text-gray-600 text-sm">Cell prepares for division</p>
+                </div>
+                
+                <div class="cell-stage bg-white p-6 rounded-lg shadow-md text-center cursor-pointer hover:bg-indigo-50 transition" 
+                     onclick="showStage('prophase')" 
+                     id="prophase-btn">
+                    <div class="bg-indigo-100 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-dot-circle text-indigo-500 text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-indigo-700">Prophase</h3>
+                    <p class="text-gray-600 text-sm">Chromatin condenses</p>
+                </div>
+                
+                <div class="cell-stage bg-white p-6 rounded-lg shadow-md text-center cursor-pointer hover:bg-indigo-50 transition" 
+                     onclick="showStage('metaphase')" 
+                     id="metaphase-btn">
+                    <div class="bg-indigo-100 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-align-center text-indigo-500 text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-indigo-700">Metaphase</h3>
+                    <p class="text-gray-600 text-sm">Chromosomes align</p>
+                </div>
+                
+                <div class="cell-stage bg-white p-6 rounded-lg shadow-md text-center cursor-pointer hover:bg-indigo-50 transition" 
+                     onclick="showStage('anaphase')" 
+                     id="anaphase-btn">
+                    <div class="bg-indigo-100 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-arrows-alt-v text-indigo-500 text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-indigo-700">Anaphase</h3>
+                    <p class="text-gray-600 text-sm">Chromosomes separate</p>
+                </div>
+                
+                <div class="cell-stage bg-white p-6 rounded-lg shadow-md text-center cursor-pointer hover:bg-indigo-50 transition" 
+                     onclick="showStage('telophase')" 
+                     id="telophase-btn">
+                    <div class="bg-indigo-100 w-20 h-20 mx-auto rounded-full flex items-center justify-center mb-4">
+                        <i class="fas fa-circle-notch text-indigo-500 text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2 text-indigo-700">Telophase</h3>
+                    <p class="text-gray-600 text-sm">New nuclei form</p>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                <div id="stage-content" class="p-8">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="md:w-1/3 mb-6 md:mb-0 flex justify-center">
+                            <img id="stage-image" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Interphase.png/640px-Interphase.png" 
+                                 alt="Interphase" 
+                                 class="rounded-lg shadow-md w-full max-w-xs">
+                        </div>
+                        <div class="md:w-2/3 md:pl-8">
+                            <h3 id="stage-title" class="text-2xl font-bold text-indigo-700 mb-4">Interphase</h3>
+                            <p id="stage-description" class="text-gray-700 mb-4">
+                                Interphase is the longest phase of the cell cycle where the cell grows, carries out normal functions, and prepares for division. During this phase:
+                            </p>
+                            <ul id="stage-details" class="list-disc pl-5 text-gray-700 space-y-2">
+                                <li>The cell grows in size</li>
+                                <li>Organelles are duplicated</li>
+                                <li>DNA is replicated (during S phase)</li>
+                                <li>The cell prepares for mitosis</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animation Section -->
+    <section id="animation" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Mitosis Animation</h2>
+            
+            <div class="bg-gray-100 rounded-lg p-8 mb-8">
+                <div id="animation-container" class="mx-auto bg-white rounded-lg shadow-inner">
+                    <!-- Cell and chromosomes will be added by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="flex justify-center space-x-4">
+                <button onclick="startAnimation()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition">
+                    <i class="fas fa-play mr-2"></i> Start Animation
+                </button>
+                <button onclick="resetAnimation()" class="bg-gray-600 text-white px-6 py-2 rounded-lg hover:bg-gray-700 transition">
+                    <i class="fas fa-redo mr-2"></i> Reset
+                </button>
+            </div>
+            
+            <div class="mt-8 bg-indigo-50 p-6 rounded-lg">
+                <h3 class="font-bold text-indigo-700 mb-4 text-xl">Observe the Process:</h3>
+                <p class="text-gray-700 mb-4">
+                    Watch how the cell changes through each stage of mitosis. The animation shows:
+                </p>
+                <ul class="list-disc pl-5 text-gray-700 space-y-2">
+                    <li>Chromatin condensing into chromosomes</li>
+                    <li>Chromosomes aligning at the metaphase plate</li>
+                    <li>Sister chromatids separating and moving to opposite poles</li>
+                    <li>Formation of two identical daughter cells</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Mitosis Quiz</h2>
+            
+            <div class="max-w-3xl mx-auto bg-white rounded-lg shadow-lg overflow-hidden">
+                <div id="quiz-container" class="p-8">
+                    <h3 class="text-xl font-semibold mb-6 text-indigo-700">Test Your Knowledge</h3>
+                    
+                    <div id="question-1" class="mb-8">
+                        <p class="font-medium mb-4">1. Which stage of mitosis is shown in this image?</p>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Metaphase.svg/640px-Metaphase.svg.png" 
+                             alt="Mitosis stage" 
+                             class="w-full max-w-xs mx-auto mb-4 rounded">
+                        <div class="space-y-3">
+                            <label class="flex items-center space-x-3 p-3 border rounded-lg hover:bg-indigo-50 cursor-pointer">
+                                <input type="radio" name="q1" value="A" class="h-5 w-5 text-indigo-600">
+                                <span>Prophase</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border rounded-lg hover:bg-indigo-50 cursor-pointer">
+                                <input type="radio" name="q1" value="B" class="h-5 w-5 text-indigo-600">
+                                <span>Metaphase</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border rounded-lg hover:bg-indigo-50 cursor-pointer">
+                                <input type="radio" name="q1" value="C" class="h-5 w-5 text-indigo-600">
+                                <span>Anaphase</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border rounded-lg hover:bg-indigo-50 cursor-pointer">
+                                <input type="radio" name="q1" value="D" class="h-5 w-5 text-indigo-600">
+                                <span>Telophase</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div id="question-2" class="mb-8">
+                        <p class="font-medium mb-4">2. What is the correct order of the stages of mitosis?</p>
+                        <div class="space-y-3">
+                            <label class="flex items-center space-x-3 p-3 border rounded-lg hover:bg-indigo-50 cursor-pointer">
+                                <input type="radio" name="q2" value="A" class="h-5 w-5 text-indigo-600">
+                                <span>Prophase → Metaphase → Anaphase → Telophase</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border rounded-lg hover:bg-indigo-50 cursor-pointer">
+                                <input type="radio" name="q2" value="B" class="h-5 w-5 text-indigo-600">
+                                <span>Metaphase → Prophase → Anaphase → Telophase</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border rounded-lg hover:bg-indigo-50 cursor-pointer">
+                                <input type="radio" name="q2" value="C" class="h-5 w-5 text-indigo-600">
+                                <span>Anaphase → Prophase → Metaphase → Telophase</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border rounded-lg hover:bg-indigo-50 cursor-pointer">
+                                <input type="radio" name="q2" value="D" class="h-5 w-5 text-indigo-600">
+                                <span>Prophase → Anaphase → Metaphase → Telophase</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div id="question-3" class="mb-8">
+                        <p class="font-medium mb-4">3. During which phase do the chromosomes line up in the middle of the cell?</p>
+                        <div class="space-y-3">
+                            <label class="flex items-center space-x-3 p-3 border rounded-lg hover:bg-indigo-50 cursor-pointer">
+                                <input type="radio" name="q3" value="A" class="h-5 w-5 text-indigo-600">
+                                <span>Prophase</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border rounded-lg hover:bg-indigo-50 cursor-pointer">
+                                <input type="radio" name="q3" value="B" class="h-5 w-5 text-indigo-600">
+                                <span>Metaphase</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border rounded-lg hover:bg-indigo-50 cursor-pointer">
+                                <input type="radio" name="q3" value="C" class="h-5 w-5 text-indigo-600">
+                                <span>Anaphase</span>
+                            </label>
+                            <label class="flex items-center space-x-3 p-3 border rounded-lg hover:bg-indigo-50 cursor-pointer">
+                                <input type="radio" name="q3" value="D" class="h-5 w-5 text-indigo-600">
+                                <span>Telophase</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button onclick="checkQuiz()" class="bg-indigo-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition w-full">
+                        Check Answers <i class="fas fa-check ml-2"></i>
+                    </button>
+                </div>
+                
+                <div id="quiz-results" class="hidden p-8 bg-indigo-50">
+                    <h3 class="text-xl font-semibold mb-4 text-indigo-700">Quiz Results</h3>
+                    <div id="score-display" class="text-2xl font-bold mb-6"></div>
+                    <div id="feedback" class="space-y-4"></div>
+                    <button onclick="retakeQuiz()" class="mt-6 bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition">
+                        <i class="fas fa-redo mr-2"></i> Try Again
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h3 class="text-xl font-bold">Mitosis Explained</h3>
+                    <p class="text-gray-400">A science project by <span class="text-indigo-300">Your Name</span></p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-facebook text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">
+                        <i class="fab fa-instagram text-xl"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-gray-700 text-center text-gray-400 text-sm">
+                <p>© 2023 Mitosis Science Project. All educational content is for learning purposes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Stage information
+        const stages = {
+            interphase: {
+                title: "Interphase",
+                description: "Interphase is the longest phase of the cell cycle where the cell grows, carries out normal functions, and prepares for division. During this phase:",
+                details: [
+                    "The cell grows in size",
+                    "Organelles are duplicated",
+                    "DNA is replicated (during S phase)",
+                    "The cell prepares for mitosis"
+                ],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Interphase.png/640px-Interphase.png"
+            },
+            prophase: {
+                title: "Prophase",
+                description: "Prophase is the first stage of mitosis where the chromatin condenses into visible chromosomes. Key events include:",
+                details: [
+                    "Chromatin condenses into chromosomes",
+                    "Nuclear membrane begins to break down",
+                    "Centrioles move to opposite poles",
+                    "Spindle fibers begin to form"
+                ],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Prophase.svg/640px-Prophase.svg.png"
+            },
+            metaphase: {
+                title: "Metaphase",
+                description: "During metaphase, the chromosomes align at the cell's equator (metaphase plate). This stage features:",
+                details: [
+                    "Chromosomes line up at the center",
+                    "Spindle fibers attach to centromeres",
+                    "This alignment ensures equal division",
+                    "Most condensed and visible stage"
+                ],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Metaphase.svg/640px-Metaphase.svg.png"
+            },
+            anaphase: {
+                title: "Anaphase",
+                description: "Anaphase is when sister chromatids separate and move to opposite poles. Characteristics include:",
+                details: [
+                    "Sister chromatids separate",
+                    "Chromosomes move to opposite poles",
+                    "Spindle fibers shorten",
+                    "Cell begins to elongate"
+                ],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Anaphase.svg/640px-Anaphase.svg.png"
+            },
+            telophase: {
+                title: "Telophase",
+                description: "Telophase marks the end of mitosis where two new nuclei form. This stage involves:",
+                details: [
+                    "Chromosomes reach opposite poles",
+                    "Nuclear membranes reform",
+                    "Chromosomes begin to uncoil",
+                    "Cytokinesis usually begins"
+                ],
+                image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Telophase.svg/640px-Telophase.svg.png"
+            }
+        };
+
+        // Show stage information
+        function showStage(stage) {
+            // Update active button
+            document.querySelectorAll('.cell-stage').forEach(el => {
+                el.classList.remove('stage-highlight', 'bg-indigo-100');
+            });
+            document.getElementById(`${stage}-btn`).classList.add('stage-highlight', 'bg-indigo-100');
+            
+            // Update content
+            const stageData = stages[stage];
+            document.getElementById('stage-title').textContent = stageData.title;
+            document.getElementById('stage-description').textContent = stageData.description;
+            document.getElementById('stage-image').src = stageData.image;
+            document.getElementById('stage-image').alt = stageData.title;
+            
+            const detailsList = document.getElementById('stage-details');
+            detailsList.innerHTML = '';
+            stageData.details.forEach(detail => {
+                const li = document.createElement('li');
+                li.textContent = detail;
+                detailsList.appendChild(li);
+            });
+        }
+
+        // Animation functions
+        let animationInterval;
+        let currentStage = 0;
+        const animationStages = ['interphase', 'prophase', 'metaphase', 'anaphase', 'telophase'];
+
+        function startAnimation() {
+            resetAnimation();
+            animateCell();
+            animationInterval = setInterval(nextAnimationStage, 3000);
+        }
+
+        function nextAnimationStage() {
+            currentStage = (currentStage + 1) % animationStages.length;
+            animateCell();
+        }
+
+        function animateCell() {
+            const container = document.getElementById('animation-container');
+            container.innerHTML = '';
+            
+            const stage = animationStages[currentStage];
+            showStage(stage);
+            
+            // Create cell
+            const cell = document.createElement('div');
+            cell.className = 'cell bg-indigo-100';
+            cell.style.width = '200px';
+            cell.style.height = '200px';
+            cell.style.left = '50%';
+            cell.style.top = '50%';
+            cell.style.transform = 'translate(-50%, -50%)';
+            
+            // Stage-specific adjustments
+            if (stage === 'interphase') {
+                cell.style.backgroundColor = '#E0E7FF';
+                const nucleus = document.createElement('div');
+                nucleus.className = 'cell bg-indigo-200';
+                nucleus.style.width = '120px';
+                nucleus.style.height = '120px';
+                cell.appendChild(nucleus);
+            } 
+            else if (stage === 'prophase') {
+                cell.style.backgroundColor = '#C7D2FE';
+                for (let i = 0; i < 8; i++) {
+                    const chromosome = document.createElement('div');
+                    chromosome.className = 'chromosome';
+                    chromosome.style.transform = `rotate(${i * 45}deg) translateY(-50px)`;
+                    cell.appendChild(chromosome);
+                }
+            } 
+            else if (stage === 'metaphase') {
+                cell.style.backgroundColor = '#A5B4FC';
+                for (let i = 0; i < 8; i++) {
+                    const chromosome = document.createElement('div');
+                    chromosome.className = 'chromosome';
+                    chromosome.style.left = '50%';
+                    chromosome.style.top = '50%';
+                    chromosome.style.transform = `translate(-50%, -50%) rotate(${i * 22.5}deg) translateY(-40px) rotate(-${i * 22.5}deg)`;
+                    cell.appendChild(chromosome);
+                }
+            } 
+            else if (stage === 'anaphase') {
+                cell.style.backgroundColor = '#818CF8';
+                for (let i = 0; i < 8; i++) {
+                    const angle = i * 45;
+                    const distance = 30;
+                    const x1 = Math.cos(angle * Math.PI / 180) * distance;
+                    const y1 = Math.sin(angle * Math.PI / 180) * distance;
+                    const x2 = Math.cos((angle + 180) * Math.PI / 180) * distance;
+                    const y2 = Math.sin((angle + 180) * Math.PI / 180) * distance;
+                    
+                    const chromosome1 = document.createElement('div');
+                    chromosome1.className = 'chromosome';
+                    chromosome1.style.left = `calc(50% + ${x1}px)`;
+                    chromosome1.style.top = `calc(50% + ${y1}px)`;
+                    chromosome1.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+                    
+                    const chromosome2 = document.createElement('div');
+                    chromosome2.className = 'chromosome';
+                    chromosome2.style.left = `calc(50% + ${x2}px)`;
+                    chromosome2.style.top = `calc(50% + ${y2}px)`;
+                    chromosome2.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+                    
+                    cell.appendChild(chromosome1);
+                    cell.appendChild(chromosome2);
+                }
+            } 
+            else if (stage === 'telophase') {
+                cell.style.backgroundColor = '#6366F1';
+                
+                // Two nuclei forming
+                const nucleus1 = document.createElement('div');
+                nucleus1.className = 'cell bg-indigo-300';
+                nucleus1.style.width = '80px';
+                nucleus1.style.height = '80px';
+                nucleus1.style.left = '30%';
+                nucleus1.style.top = '50%';
+                nucleus1.style.transform = 'translate(-50%, -50%)';
+                
+                const nucleus2 = document.createElement('div');
+                nucleus2.className = 'cell bg-indigo-300';
+                nucleus2.style.width = '80px';
+                nucleus2.style.height = '80px';
+                nucleus2.style.left = '70%';
+                nucleus2.style.top = '50%';
+                nucleus2.style.transform = 'translate(-50%, -50%)';
+                
+                cell.appendChild(nucleus1);
+                cell.appendChild(nucleus2);
+                
+                // Pinching in the middle (cytokinesis)
+                const pinch = document.createElement('div');
+                pinch.className = 'absolute bg-gray-200';
+                pinch.style.width = '100%';
+                pinch.style.height = '10px';
+                pinch.style.left = '0';
+                pinch.style.top = '50%';
+                pinch.style.transform = 'translateY(-50%)';
+                cell.appendChild(pinch);
+            }
+            
+            container.appendChild(cell);
+            
+            // Add stage label
+            const label = document.createElement('div');
+            label.className = 'absolute bottom-4 left-0 right-0 text-center font-bold text-indigo-700';
+            label.textContent = stage.charAt(0).toUpperCase() + stage.slice(1);
+            container.appendChild(label);
+        }
+
+        function resetAnimation() {
+            clearInterval(animationInterval);
+            currentStage = 0;
+            const container = document.getElementById('animation-container');
+            container.innerHTML = '';
+            showStage('interphase');
+        }
+
+        // Quiz functions
+        function checkQuiz() {
+            const answers = {
+                q1: 'B', // Metaphase
+                q2: 'A', // Correct order
+                q3: 'B'  // Metaphase
+            };
+            
+            let score = 0;
+            const totalQuestions = Object.keys(answers).length;
+            
+            // Check each question
+            for (let i = 1; i <= totalQuestions; i++) {
+                const questionName = `q${i}`;
+                const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                
+                if (selectedOption && selectedOption.value === answers[questionName]) {
+                    score++;
+                }
+            }
+            
+            // Display results
+            const percentage = Math.round((score / totalQuestions) * 100);
+            document.getElementById('score-display').textContent = `You scored ${score}/${totalQuestions} (${percentage}%)`;
+            
+            // Provide feedback
+            const feedback = document.getElementById('feedback');
+            feedback.innerHTML = '';
+            
+            if (percentage === 100) {
+                feedback.innerHTML = `
+                    <div class="bg-green-100 border-l-4 border-green-500 p-4">
+                        <p class="font-medium text-green-700">Excellent! You clearly understand mitosis well.</p>
+                    </div>
+                `;
+            } else if (percentage >= 70) {
+                feedback.innerHTML = `
+                    <div class="bg-blue-100 border-l-4 border-blue-500 p-4">
+                        <p class="font-medium text-blue-700">Good job! You have a solid understanding of mitosis.</p>
+                    </div>
+                `;
+            } else {
+                feedback.innerHTML = `
+                    <div class="bg-yellow-100 border-l-4 border-yellow-500 p-4">
+                        <p class="font-medium text-yellow-700">Keep practicing! Review the stages of mitosis and try again.</p>
+                    </div>
+                `;
+            }
+            
+            // Show results section
+            document.getElementById('quiz-container').classList.add('hidden');
+            document.getElementById('quiz-results').classList.remove('hidden');
+        }
+
+        function retakeQuiz() {
+            // Reset all radio buttons
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.checked = false;
+            });
+            
+            // Show quiz form again
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-results').classList.add('hidden');
+        }
+
+        // Helper function to scroll to sections
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Initialize with interphase
+        document.addEventListener('DOMContentLoaded', function() {
+            showStage('interphase');
+            document.getElementById('interphase-btn').classList.add('stage-highlight', 'bg-indigo-100');
+        });
+    </script>
+</body>
+</html>
